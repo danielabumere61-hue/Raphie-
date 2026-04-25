@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MISSION: RAPHIE LEVEL UP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blood-red: #E60000;
+            --gold: #FFD700;
+            --dark-carbon: #0a0a0a;
+            --hud-white: #f0f0f0;
+            --neon-cyan: #00f2ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--dark-carbon);
+            color: var(--hud-white);
+            font-family: 'Rajdhani', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            background: radial-gradient(circle, #1a0000 0%, #0a0a0a 100%);
+        }
+
+        /* Tactical Overlay */
+        .overlay-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,0.15) 0px, rgba(0,0,0,0.15) 1px, transparent 1px, transparent 2px);
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        #ui-container { position: relative; z-index: 10; width: 90%; max-width: 600px; text-align: center; }
+
+        /* The Loot Box Animation */
+        .crate-zone { cursor: pointer; transition: 0.3s; }
+        .crate-zone:hover { transform: scale(1.05); }
+        
+        .crate-3d {
+            width: 150px; height: 150px;
+            background: #151515;
+            border: 5px solid var(--blood-red);
+            margin: 0 auto;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+            animation: float 4s infinite ease-in-out;
+            box-shadow: 0 0 20px var(--blood-red);
+        }
+
+        /* Message Box */
+        .terminal {
+            display: none;
+            background: rgba(0, 0, 0, 0.98);
+            border: 2px solid var(--blood-red);
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,1);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .terminal-header {
+            position: sticky; top: -30px; left: -30px; width: calc(100% + 60px);
+            background: var(--blood-red); color: white;
+            padding: 8px; font-weight: bold; font-size: 0.8rem;
+            text-transform: uppercase; letter-spacing: 3px;
+            margin-top: -30px; margin-bottom: 20px;
+        }
+
+        .status-bar { color: var(--gold); font-size: 1.2rem; margin-bottom: 15px; font-weight: bold; text-transform: uppercase; }
+        .scroll-text { line-height: 1.6; font-size: 1.1rem; text-align: left; color: #ddd; white-space: pre-line; }
+        
+        .highlight {
+            background: rgba(230, 0, 0, 0.15);
+            border: 1px dashed var(--blood-red);
+            padding: 15px; margin: 20px 0;
+            color: #fff; font-style: italic; font-weight: bold;
+        }
+
+        .stats-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+            margin-top: 20px; border-top: 1px solid #333; padding-top: 20px;
+        }
+
+        .stat-card { background: #111; padding: 10px; border: 1px solid #222; text-align: center; }
+        .stat-label { font-size: 0.7rem; color: #888; display: block; }
+        .stat-val { color: var(--neon-cyan); display: block; font-size: 1.2rem; font-weight: bold; }
+
+        .btn-action {
+            margin-top: 25px; width: 100%; padding: 12px;
+            background: var(--blood-red); border: none; color: white;
+            font-family: 'Rajdhani'; font-weight: bold; font-size: 1.1rem;
+            cursor: pointer; text-transform: uppercase;
+            clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+            transition: 0.2s;
+        }
+
+        .btn-action:hover { background: #ff1a1a; letter-spacing: 2px; }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+    </style>
+</head>
+<body>
+
+<div class="overlay-grid"></div>
+
+<div id="ui-container">
+    <div id="phase1" class="crate-zone" onclick="startSequence()">
+        <div class="crate-3d">
+            <span style="font-size: 3rem;">🎁</span>
+            <span style="color:white; font-size: 0.8rem;">[OPEN DROP]</span>
+        </div>
+        <p style="margin-top:20px; letter-spacing:5px; color:var(--blood-red); font-weight: bold;">MISSION: RAPHIE'S BIRTHDAY</p>
+    </div>
+
+    <div id="phase2" class="terminal">
+        <div class="terminal-header">Incoming Transmission: Direct Link</div>
+        <div id="display-area">
+            <div class="status-bar">⚠️ TRANSACTION ERROR: FAILED ⚠️</div>
+            <div class="scroll-text">
+                Yo **Raphie**! 🎮 
+
+                System scan complete. I was scouting the market for some **Premium Blood Strike Gold** 💰 to drop into your account for your birthday. I wanted you to walk into the lobby looking like a god with every elite skin in the game! 👑
+
+                <div class="highlight">
+                    "Detecting major glitch in my bank account... Error Code: 000-BROKE-AF. 💸😭 I really would have bought a whole mountain of gold for you, that's if I wasn't currently fighting for my life in the 'Broke' tier! 💀🏃‍♂️"
+                </div>
+
+                But mission failure isn't an option. I've bypassed the servers to deliver this high-priority message instead...
+            </div>
+            <button class="btn-action" onclick="showTrueMessage()">Decrypt Personal Log</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function startSequence() {
+        document.getElementById('phase1').style.display = 'none';
+        document.getElementById('phase2').style.display = 'block';
+    }
+
+    function showTrueMessage() {
+        const display = document.getElementById('display-area');
+        
+        // Clear and update with new UI
+        display.innerHTML = `
+            <div class="status-bar" style="color:var(--neon-cyan)">🛡️ LOG DECRYPTED: HAPPY BIRTHDAY RAPHIE</div>
+            <div class="scroll-text" id="typewriter" style="font-size: 1.15rem; color: #fff;"></div>
+            <div class="stats-grid">
+                <div class="stat-card"><span class="stat-label">CREATOR RANK</span><span class="stat-val">GOAT 🐐</span></div>
+                <div class="stat-card"><span class="stat-label">VIBE LEVEL</span><span class="stat-val">MAXED 🔥</span></div>
+                <div class="stat-card"><span class="stat-label">CLUTCH RATE</span><span class="stat-val">100% 🎯</span></div>
+                <div class="stat-card"><span class="stat-label">LUCK STAT</span><span class="stat-val">INFINITE 💎</span></div>
+            </div>
+            <p style="margin-top:20px; color:#555; font-size:0.8rem; text-align:center;">[SYSTEM]: Stay Legendary. Keep Grinding. 🚀</p>
+        `;
+
+        const finalMsg = "All jokes aside, Raphie—Happy Birthday! 🎂✨ It’s been incredible watching you evolve into such a sick content creator. Your dedication to the Blood Strike community, those insane movement clips, and the way you keep everyone hyped is top-tier stuff. 🔥🏆\n\nYou're not just playing the game; you're mastering the craft. 🎬 You deserve all the growth, the views, and the Ws coming your way this year. Thanks for being a real one and an inspiration to the squad. 👑 Let's make this year your biggest 'Victory Royale' yet! 🚀🎯 Headshots only, no mercy! 🦾⚡";
+        
+        let i = 0;
+        const container = document.getElementById('typewriter');
+        
+        function type() {
+            if (i < finalMsg.length) {
+                const char = finalMsg.charAt(i);
+                container.innerHTML += char === "\n" ? "<br><br>" : char;
+                i++;
+                // Scroll to bottom as it types
+                document.getElementById('phase2').scrollTop = document.getElementById('phase2').scrollHeight;
+                setTimeout(type, 35);
+            }
+        }
+        type();
+    }
+</script>
+
+</body>
+</html>
